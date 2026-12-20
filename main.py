@@ -39,6 +39,7 @@ from .Click import Click
 from .actions.CPU.CPU import CPU
 from .actions.CPU.CPUTemp import CPUTemp
 from .actions.RAM.RAM import RAM
+from .actions.Disk.Disk import Disk
 from .actions.WriteText.WriteText import WriteText
 from .actions.Ping.Ping import Ping
 
@@ -223,6 +224,19 @@ class OSPlugin(PluginBase):
             }
         )
         self.add_action_holder(self.ram_holder)
+
+        self.disk_holder = ActionHolder(
+            plugin_base=self,
+            action_base=Disk,
+            action_id_suffix="Disk",
+            action_name=self.lm.get("actions.disk.name"),
+            action_support={
+                Input.Key: ActionInputSupport.SUPPORTED,
+                Input.Dial: ActionInputSupport.UNTESTED,
+                Input.Touchscreen: ActionInputSupport.UNSUPPORTED
+            }
+        )
+        self.add_action_holder(self.disk_holder)
 
         self.write_text_holder = ActionHolder(
             plugin_base=self,

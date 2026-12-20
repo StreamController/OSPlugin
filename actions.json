@@ -1,6 +1,6 @@
 {
     "plugin": {
-        "description": "Control the computer itself: run commands, launch apps, press hotkeys, type text and show CPU/RAM usage.",
+        "description": "Control the computer itself: run commands, launch apps, press hotkeys, type text and show CPU/RAM/disk usage.",
         "requirements": "Nothing extra. Commands run on the host, also when StreamController is a Flatpak."
     },
     "actions": {
@@ -154,6 +154,27 @@
         "RAM": {
             "description": "Shows current RAM usage on the key. Needs no trigger - it updates itself.",
             "settings": {}
+        },
+        "Disk": {
+            "description": "Shows how full a disk is on the key. Needs no trigger - it updates itself.",
+            "settings": {
+                "path": {
+                    "type": "string",
+                    "default": "/",
+                    "description": "Any path on the disk to show, for example its mount point.",
+                    "example": "/home"
+                },
+                "value": {
+                    "type": "string",
+                    "default": "percent",
+                    "values": [
+                        "percent",
+                        "used",
+                        "free"
+                    ],
+                    "description": "Show the used percentage, the used space or the free space."
+                }
+            }
         },
         "CPUTemp": {
             "description": "Shows the CPU temperature on the key. Updates itself.",
